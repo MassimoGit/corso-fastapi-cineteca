@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # la cartella A
 from app.database import settings
 from app.models import Base, Director
 
-engine = create_engine(settings.database_url.get_secret_value()).execution_options(
+engine = create_engine(settings.database_url).execution_options(
     schema_translate_map={"cineteca": "cineteca_test"}
 )
 with engine.begin() as setup:

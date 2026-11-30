@@ -10,7 +10,7 @@ from app.models import Base
 
 @pytest.fixture(scope="session", autouse=True)
 def database_of_the_app():
-    stand_in = create_engine(settings.database_url.get_secret_value()).execution_options(
+    stand_in = create_engine(settings.database_url).execution_options(
         schema_translate_map={"cineteca": "cineteca_test"}
     )
     with stand_in.begin() as connection:
