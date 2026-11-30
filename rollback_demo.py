@@ -34,7 +34,7 @@ def post_review(movie_id: int, review: ReviewCreate, session: SessionDep) -> Rev
 
 def count_reviews() -> int:
     """Conta le recensioni con una connessione a parte, senza passare dalla Session dell'app."""
-    checker = create_engine(settings.database_url.get_secret_value())
+    checker = create_engine(settings.database_url)
     with checker.connect() as connection:
         return connection.execute(text("SELECT count(*) FROM cineteca.reviews")).scalar_one()
 
