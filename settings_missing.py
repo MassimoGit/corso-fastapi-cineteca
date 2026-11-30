@@ -4,7 +4,10 @@ from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
-    database_url: SecretStr
+    db_user: str
+    db_password: SecretStr
+    db_host: str
+    db_name: str
     echo_sql: bool = False
 
 
