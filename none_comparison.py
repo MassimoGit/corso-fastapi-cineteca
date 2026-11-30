@@ -1,17 +1,11 @@
 """Cercare i film senza trama: is_(None) funziona, "is None" di Python no."""
-import os
-from pathlib import Path
-
-from dotenv import load_dotenv
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session
 
+from database import make_url
 from models import Movie
 
-BASE = Path(__file__).resolve().parent
-load_dotenv(BASE / ".env")
-
-engine = create_engine(os.getenv("DATABASE_URL"))
+engine = create_engine(make_url())
 
 with Session(engine) as session:
     wrong = select(Movie).where(Movie.plot is None)  # SBAGLIATO: "is" è un operatore di Python

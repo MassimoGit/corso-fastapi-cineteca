@@ -1,18 +1,12 @@
 """Un oggetto o una lista: che cosa restituisce ogni metodo di lettura della Session."""
-import os
-from pathlib import Path
-
-from dotenv import load_dotenv
 from sqlalchemy import create_engine, select
 from sqlalchemy.exc import MultipleResultsFound, NoResultFound
 from sqlalchemy.orm import Session
 
+from database import make_url
 from models import Movie
 
-BASE = Path(__file__).resolve().parent
-load_dotenv(BASE / ".env")
-
-engine = create_engine(os.getenv("DATABASE_URL"))
+engine = create_engine(make_url())
 
 long_movies = select(Movie).where(Movie.runtime_min > 150).order_by(Movie.movie_id)
 inception = select(Movie).where(Movie.title == "Inception")
