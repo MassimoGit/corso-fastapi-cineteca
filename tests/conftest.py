@@ -58,7 +58,7 @@ def fill_test_schema(session: Session) -> None:
 def engine():
     """L'engine dei test. Lo schema cineteca_test nasce qui, con i dati di partenza, e muore a fine sessione."""
     # schema_translate_map: ogni tabella che i model mettono in "cineteca" finisce in "cineteca_test"
-    test_engine = create_engine(settings.database_url.get_secret_value()).execution_options(
+    test_engine = create_engine(settings.database_url).execution_options(
         schema_translate_map={"cineteca": TEST_SCHEMA}
     )
     with test_engine.begin() as connection:
