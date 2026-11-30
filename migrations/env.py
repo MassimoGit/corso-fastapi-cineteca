@@ -13,7 +13,7 @@ if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
 # La URL del database viene dalle Settings (variabili d'ambiente o .env), mai da alembic.ini.
-config.set_main_option("sqlalchemy.url", settings.database_url.get_secret_value())
+config.set_main_option("sqlalchemy.url", settings.database_url.render_as_string(hide_password=False).replace("%", "%%"))
 
 # Il catalogo delle tabelle dei model: serve a --autogenerate per confrontare i model con il database.
 target_metadata = Base.metadata

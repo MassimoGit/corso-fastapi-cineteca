@@ -3,7 +3,7 @@ from pathlib import Path
 
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from sqlalchemy import create_engine
+from sqlalchemy import URL, create_engine
 
 # La cartella che contiene app/: il .env sta lì, accanto alla cartella app
 BASE = Path(__file__).resolve().parent.parent
@@ -12,7 +12,12 @@ BASE = Path(__file__).resolve().parent.parent
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=BASE / ".env", extra="ignore")
 
-    database_url: SecretStr
+    db_user: str
+    db_password: SecretStr
+    db_host: str
+    db_port: int = 5432
+    db_name: str
+    db_sslmode: str = "require"
     echo_sql: bool = False
     # Il pool di connessioni: quante tenerne aperte, quante in più concedere, quanto aspettare, se verificarle
     pool_size: int = 5
@@ -24,11 +29,24 @@ class Settings(BaseSettings):
     # La chiave di amministrazione: nel .env, mai nel codice. SecretStr non la fa comparire nei print e nei log.
     admin_api_key: SecretStr
 
+    @property
+    def database_url(self) -> URL:
+        """Costruisce l'URL di connessione dai campi separati (URL codifica i caratteri speciali)."""
+        return URL.create(
+            "postgresql+psycopg",
+            username=self.db_user,
+            password=self.db_password.get_secret_value(),
+            host=self.db_host,
+            port=self.db_port,
+            database=self.db_name,
+            query={"sslmode": self.db_sslmode},
+        )
+
 
 settings = Settings()
 
 engine = create_engine(
-    settings.database_url.get_secret_value(),
+    settings.database_url,
     echo=settings.echo_sql,
     pool_size=settings.pool_size,
     max_overflow=settings.max_overflow,
