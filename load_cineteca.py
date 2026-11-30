@@ -1,14 +1,13 @@
 """Crea e popola lo schema cineteca eseguendo il file cineteca.sql."""
-import os
 from pathlib import Path
 
-from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 
-BASE = Path(__file__).resolve().parent
-load_dotenv(BASE / ".env")
+from db_url import make_url
 
-engine = create_engine(os.getenv("DATABASE_URL"))
+BASE = Path(__file__).resolve().parent
+
+engine = create_engine(make_url())
 sql_script = (BASE / "cineteca.sql").read_text(encoding="utf-8")
 
 with engine.connect() as conn:

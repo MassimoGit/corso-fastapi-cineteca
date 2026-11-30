@@ -1,16 +1,12 @@
 """Tre modi di indicare lo schema: la stessa SELECT, che trova o non trova la tabella movies."""
-import os
-from pathlib import Path
 
-from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 
-BASE = Path(__file__).resolve().parent
-load_dotenv(BASE / ".env")
+from db_url import make_url
 
-DATABASE_URL = os.getenv("DATABASE_URL")
+DB_URL = make_url()
 COUNT = text("SELECT count(*) FROM movies")
-engine = create_engine(DATABASE_URL)
+engine = create_engine(DB_URL)
 
 # Senza niente: il search_path del ruolo non contiene lo schema cineteca.
 with engine.connect() as conn:
@@ -35,7 +31,7 @@ with engine.connect() as conn:
         print("2. SET search_path, in un altro blocco:", type(error.orig).__name__)
 
 # Terzo modo: connect_args, valido per ogni connection di questo engine.
-engine = create_engine(DATABASE_URL, connect_args={"options": "-c search_path=cineteca,public"})
+engine = create_engine(DB_URL, connect_args={"options": "-c search_path=cineteca,public"})
 for number in (1, 2):
     with engine.connect() as conn:
         print(f"3. connect_args, blocco {number}:", conn.execute(COUNT).scalar())

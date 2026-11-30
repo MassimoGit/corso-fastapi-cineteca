@@ -1,14 +1,10 @@
 """Un valore solo, righe come dizionari, e i tipi Python delle colonne."""
-import os
-from pathlib import Path
 
-from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 
-BASE = Path(__file__).resolve().parent
-load_dotenv(BASE / ".env")
+from db_url import make_url
 
-engine = create_engine(os.getenv("DATABASE_URL"))
+engine = create_engine(make_url())
 
 with engine.connect() as conn:
     total = conn.execute(text("SELECT count(*) FROM clienti")).scalar()
