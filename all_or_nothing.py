@@ -1,15 +1,11 @@
 """Tutto o niente: la seconda sala viola il CHECK, e nemmeno la prima resta."""
-import os
-from pathlib import Path
 
-from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 
-BASE = Path(__file__).resolve().parent
-load_dotenv(BASE / ".env")
+from db_url import make_url
 
 engine = create_engine(
-    os.getenv("DATABASE_URL"),
+    make_url(),
     connect_args={"options": "-c search_path=cineteca,public"},
 )
 

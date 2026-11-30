@@ -1,15 +1,11 @@
 """Le righe che tornano da una query: per nome, per posizione, come dizionari."""
-import os
-from pathlib import Path
 
-from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
+
+from db_url import make_url
 from sqlalchemy.exc import MultipleResultsFound
 
-BASE = Path(__file__).resolve().parent
-load_dotenv(BASE / ".env")
-
-engine = create_engine(os.getenv("DATABASE_URL"))
+engine = create_engine(make_url())
 
 with engine.connect() as conn:
     result = conn.execute(text("SELECT id_cliente, ragione_sociale, citta FROM clienti ORDER BY ragione_sociale LIMIT 3"))

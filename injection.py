@@ -1,28 +1,21 @@
 """SQL injection: la stessa ricerca per ragione sociale, scritta male e scritta bene."""
-import os
-from pathlib import Path
 
-from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
+
+from db_url import make_url
 from sqlalchemy.exc import ProgrammingError
 
-BASE = Path(__file__).resolve().parent
-load_dotenv(BASE / ".env")
-
-engine = create_engine(os.getenv("DATABASE_URL"))
-
+engine = create_engine(make_url())
 
 def search_wrong(conn, name):
     """SBAGLIATO: il testo scritto dall'utente finisce dentro la query."""
     query = f"SELECT ragione_sociale, piano FROM clienti WHERE ragione_sociale = '{name}'"
     return conn.execute(text(query)).all()
 
-
 def search_right(conn, name):
     """GIUSTO: il testo viaggia come parametro, separato dalla query."""
     query = text("SELECT ragione_sociale, piano FROM clienti WHERE ragione_sociale = :name")
     return conn.execute(query, {"name": name}).all()
-
 
 attack = "' OR '1'='1"
 

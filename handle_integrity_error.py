@@ -1,16 +1,12 @@
 """Gestire l'errore: IntegrityError e l'eccezione del driver che sta dentro (e.orig)."""
-import os
-from pathlib import Path
 
-from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
+
+from db_url import make_url
 from sqlalchemy.exc import IntegrityError
 
-BASE = Path(__file__).resolve().parent
-load_dotenv(BASE / ".env")
-
 engine = create_engine(
-    os.getenv("DATABASE_URL"),
+    make_url(),
     connect_args={"options": "-c search_path=cineteca,public"},
 )
 

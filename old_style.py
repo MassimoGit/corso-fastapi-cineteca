@@ -1,15 +1,11 @@
 """Il codice di SQLAlchemy 1.x che si trova in rete, accanto al suo equivalente 2.x."""
-import os
-from pathlib import Path
 
-from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 
-BASE = Path(__file__).resolve().parent
-load_dotenv(BASE / ".env")
+from db_url import make_url
 
-DATABASE_URL = os.getenv("DATABASE_URL")
-engine = create_engine(DATABASE_URL)
+DB_URL = make_url()
+engine = create_engine(DB_URL)
 
 print("--- 1. engine.execute")
 try:

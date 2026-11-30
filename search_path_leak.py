@@ -1,18 +1,14 @@
 """SET search_path: senza commit sparisce, con il commit resta sulla connection che il pool riusa."""
-import os
-from pathlib import Path
 
-from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 
-BASE = Path(__file__).resolve().parent
-load_dotenv(BASE / ".env")
+from db_url import make_url
 
-DATABASE_URL = os.getenv("DATABASE_URL")
+DB_URL = make_url()
 SHOW = text("SHOW search_path")
 SET = text("SET search_path = cineteca, public")
 
-engine = create_engine(DATABASE_URL)
+engine = create_engine(DB_URL)
 
 # Senza commit: alla chiusura del blocco c'è il ROLLBACK, e il SET è transazionale come tutto il resto.
 with engine.connect() as conn:
@@ -31,7 +27,7 @@ with engine.connect() as conn:
 engine.dispose()
 
 # Un engine nuovo ha un pool nuovo, e riparte dal search_path del ruolo.
-engine = create_engine(DATABASE_URL)
+engine = create_engine(DB_URL)
 with engine.connect() as conn:
     print("engine nuovo:", conn.execute(SHOW).scalar())
 engine.dispose()
