@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.database import settings
 
-URL = settings.database_url.get_secret_value()
+URL = settings.database_url
 
 
 def read_pid_wrong() -> int:

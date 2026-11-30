@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.database import settings
 
-engine = create_engine(settings.database_url.get_secret_value(), pool_size=3, max_overflow=2)
+engine = create_engine(settings.database_url, pool_size=3, max_overflow=2)
 
 
 def request(number: int) -> int:

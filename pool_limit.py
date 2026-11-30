@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 from app.database import settings
 
 engine = create_engine(
-    settings.database_url.get_secret_value(),
+    settings.database_url,
     pool_size=2,  # connessioni tenute aperte nel pool
     max_overflow=1,  # connessioni in più concesse nei momenti di punta
     pool_timeout=2,  # secondi di attesa prima di rinunciare

@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 
 from app.database import settings
 
-engine = create_engine(settings.database_url.get_secret_value(), pool_size=1, max_overflow=0, pool_timeout=1)
+engine = create_engine(settings.database_url, pool_size=1, max_overflow=0, pool_timeout=1)
 
 with Session(engine) as first:
     first.execute(text("SELECT 1"))  # occupa l'unica connessione del pool
