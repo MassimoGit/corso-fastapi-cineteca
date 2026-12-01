@@ -1,10 +1,20 @@
 # Cineteca API: codice della lezione API01
 
-Server FastAPI e script degli esempi come sono alla fine della lezione API01 del corso.
-Ogni branch è una lezione: `git diff api04b api05` mostra cosa cambia fra due lezioni.
+Primo server FastAPI della cineteca alla fine della lezione API01.
+Confronto con la lezione precedente: `git log --oneline`.
+
+## Progetto Cineteca (in radice)
+
+- `cineteca_api.py`: l'applicazione FastAPI reale della lezione.
+- `pyproject.toml` e `uv.lock`: dipendenze gestite con `uv`.
+
+Avvio rapido:
 
 ```bash
 uv sync
+uv run fastapi dev cineteca_api.py
 ```
 
-Dalla lezione API04A serve un file `.env` (modello in `.env.example`) con `DATABASE_URL`; i dati di partenza sono in `sql/cineteca.sql`.
+## Script di esempio (`demo/`)
+
+Contiene i file dimostrativi della lezione (`first_app.py`, `show_routes.py`, `without_decorator.py`). Esempio: `uv run python demo/show_routes.py`.
