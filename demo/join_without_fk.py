@@ -1,4 +1,9 @@
 """Senza ForeignKey nel model, SQLAlchemy non sa come collegare due classi: join(Director) non funziona."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from sqlalchemy import MetaData, String, select
 from sqlalchemy.exc import InvalidRequestError
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column

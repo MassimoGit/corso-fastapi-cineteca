@@ -1,4 +1,9 @@
 """Quando FastAPI chiude la Session rispetto alla serializzazione della risposta."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from collections.abc import Iterator
 from typing import Annotated
 

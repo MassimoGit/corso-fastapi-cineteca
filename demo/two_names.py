@@ -1,4 +1,9 @@
 """Errore comune: due colonne che si chiamano name nello stesso select, senza label."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 

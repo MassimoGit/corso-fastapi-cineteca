@@ -1,4 +1,9 @@
 """Il problema N+1: una query per l'elenco dei registi e una in più per i film di ognuno."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 

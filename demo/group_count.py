@@ -1,4 +1,9 @@
 """I film per regista: prima in SQL con text(), poi con l'ORM, e i due conteggi a confronto. Poi un regista senza film."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session
 

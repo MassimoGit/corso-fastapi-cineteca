@@ -1,4 +1,9 @@
 """Titolo e regista di ogni film: il SQL scritto a mano, poi la stessa query con l'ORM. Le righe non sono oggetti Movie."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 

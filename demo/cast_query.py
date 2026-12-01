@@ -1,4 +1,9 @@
 """Il cast di un film: un join a tre tabelle, con il personaggio che sta nella tabella ponte."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 

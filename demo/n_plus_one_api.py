@@ -1,4 +1,9 @@
 """Errore comune: l'elenco dei film con il regista, senza caricarlo con la query. La serializzazione fa una query per film."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import select

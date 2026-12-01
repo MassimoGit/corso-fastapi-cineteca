@@ -1,4 +1,9 @@
 """Il cast attraverso la tabella ponte: Movie.cast -> MovieActor -> Actor."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from sqlalchemy.orm import Session
 
 from app.database import engine

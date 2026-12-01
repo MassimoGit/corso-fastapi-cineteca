@@ -1,4 +1,9 @@
 """Le relationship: dal film al regista e dal regista ai suoi film, senza scrivere il join."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from sqlalchemy.orm import Session
 
 from app.database import engine
