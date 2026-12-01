@@ -1,4 +1,9 @@
 """Cercare i film senza trama: is_(None) funziona, "is None" di Python no."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session
 
