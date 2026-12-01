@@ -1,4 +1,9 @@
 """model_validate su un oggetto ORM, con uno schema senza from_attributes."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from pydantic import BaseModel, ValidationError
 from sqlalchemy.orm import Session
 

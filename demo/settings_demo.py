@@ -1,4 +1,9 @@
 """Le Settings dell'applicazione lette dal .env: i tipi, e la password che non si stampa."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from database import settings
 
 print(settings)

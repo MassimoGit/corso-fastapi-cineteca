@@ -1,4 +1,9 @@
 """Errore comune: PATCH senza exclude_unset. I campi non mandati diventano None."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from fastapi import FastAPI, HTTPException, status
 from pydantic import BaseModel
 from sqlalchemy.exc import IntegrityError
