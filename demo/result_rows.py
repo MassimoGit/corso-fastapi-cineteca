@@ -1,4 +1,8 @@
 """Le righe che tornano da una query: tutte insieme, per nome, per posizione."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from sqlalchemy import create_engine, text
 

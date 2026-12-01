@@ -5,7 +5,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from sqlalchemy import URL, create_engine, text
 
-BASE = Path(__file__).resolve().parent
+BASE = Path(__file__).resolve().parents[1]
 load_dotenv(BASE / ".env")
 
 url = URL.create(

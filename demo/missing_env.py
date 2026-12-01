@@ -5,7 +5,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from sqlalchemy import URL, create_engine
 
-BASE = Path(__file__).resolve().parent
+BASE = Path(__file__).resolve().parents[1]
 found = load_dotenv(BASE / "env.txt")  # il file si chiama .env, non env.txt
 print("file caricato:", found)
 
