@@ -1,4 +1,9 @@
 """create_all non modifica le tabelle esistenti: la colonna aggiunta alla classe non arriva nel database."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from sqlalchemy import MetaData, String, false, select
 from sqlalchemy.exc import ProgrammingError
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column

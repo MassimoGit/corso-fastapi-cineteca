@@ -1,4 +1,9 @@
 """create_all su uno schema a parte, cineteca_ddl_demo: mostra il DDL che i model generano. MAI su cineteca."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from sqlalchemy import text
 
 from app.database import engine
