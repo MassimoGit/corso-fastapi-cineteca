@@ -1,10 +1,24 @@
 # Cineteca API: codice della lezione API11
 
-Server FastAPI e script degli esempi come sono alla fine della lezione API11 del corso.
-Ogni branch è una lezione: `git diff api04b api05` mostra cosa cambia fra due lezioni.
+Applicazione FastAPI finale con `async`/`await`, streaming e `lifespan` (fine API11).
+Confronto con la lezione precedente: `git diff api10 api11`.
+
+## Progetto Cineteca (in radice)
+
+- `app/`: il progetto reale completo della cineteca.
+- `migrations/`, `tests/`, `alembic.ini`, `pytest.ini`, `sql/cineteca.sql`, `.env.example`, `pyproject.toml`, `uv.lock`.
+
+Avvio rapido:
 
 ```bash
 uv sync
+uv run fastapi dev app/main.py
 ```
 
-Dalla lezione API04A serve un file `.env` (modello in `.env.example`) con i campi `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`, `DB_NAME` e `DB_SSLMODE`; i dati di partenza sono in `sql/cineteca.sql`.
+## Configurazione del database
+
+Copia `.env.example` in `.env` e imposta i sei campi del tuo database PostgreSQL (`DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_SSLMODE`). I dati di partenza sono in `sql/cineteca.sql`.
+
+## Script di esempio (`demo/`)
+
+Contiene gli script standalone su `async`/`await`, streaming e `lifespan` (`async_for_demo.py`, `lifespan_demo.py`, `stream_block_demo.py`, ecc.). Eseguili con `uv run python demo/<script>.py`.
