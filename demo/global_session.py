@@ -1,4 +1,9 @@
 """Errore comune: una sola Session per tutto il programma. Una richiesta che fallisce rovina anche le successive."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session

@@ -1,4 +1,9 @@
 """Un errore dopo l'INSERT e prima del commit: alla chiusura della Session la transaction viene annullata."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, text

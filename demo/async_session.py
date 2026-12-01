@@ -1,4 +1,9 @@
 """Errore comune: una route async def con la Session sincrona. La query ferma tutto il server."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from fastapi import FastAPI
 from sqlalchemy import text
 

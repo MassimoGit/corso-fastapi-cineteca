@@ -2,6 +2,11 @@
 
 Le due richieste sono simulate con due session, nell'ordine in cui si possono intrecciare due richieste vere.
 """
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
