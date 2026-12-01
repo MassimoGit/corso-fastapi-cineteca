@@ -1,4 +1,8 @@
 """Più righe in una volta: una lista di dizionari come secondo argomento di execute."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from sqlalchemy import create_engine, text
 

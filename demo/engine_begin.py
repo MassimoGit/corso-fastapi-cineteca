@@ -1,4 +1,8 @@
 """engine.begin(): la transaction in un blocco, commit alla fine o rollback se c'è un'eccezione."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from sqlalchemy import create_engine, text
 

@@ -1,4 +1,8 @@
 """Il codice di SQLAlchemy 1.x che si trova in rete, accanto al suo equivalente 2.x."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from sqlalchemy import create_engine, text
 

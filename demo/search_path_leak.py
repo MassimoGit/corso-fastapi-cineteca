@@ -1,4 +1,8 @@
 """SET search_path: senza commit sparisce, con il commit resta sulla connection che il pool riusa."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from sqlalchemy import create_engine, text
 
