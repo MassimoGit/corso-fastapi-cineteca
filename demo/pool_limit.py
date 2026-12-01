@@ -1,4 +1,9 @@
 """Il pool di connessioni: pool_size, max_overflow e pool_timeout, con un pool piccolo per vedere il limite."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from sqlalchemy import create_engine, text
 from sqlalchemy.exc import TimeoutError  # l'eccezione di SQLAlchemy, non quella di Python con lo stesso nome
 from sqlalchemy.orm import Session

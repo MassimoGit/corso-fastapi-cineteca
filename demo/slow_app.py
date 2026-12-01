@@ -1,4 +1,9 @@
 """Una route lenta per vedere il pool al lavoro: ogni richiesta in corso tiene una connessione."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from fastapi import FastAPI
 from sqlalchemy import text
 

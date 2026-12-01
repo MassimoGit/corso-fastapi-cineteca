@@ -1,4 +1,9 @@
 """pool_pre_ping: cosa succede quando il pool conserva una connessione che il server ha chiuso."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from sqlalchemy import create_engine, text
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session

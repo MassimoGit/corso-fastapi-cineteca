@@ -1,4 +1,9 @@
 """Ogni worker ha il suo pool: la route dice quale processo risponde e con quale connessione al database."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 import os
 
 from fastapi import FastAPI

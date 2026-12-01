@@ -1,4 +1,9 @@
 """Errore comune: un engine, quindi un pool, a ogni richiesta, confrontato con un engine solo per tutto il programma."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 import time
 
 from sqlalchemy import create_engine, text
