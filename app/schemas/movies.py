@@ -1,4 +1,4 @@
-"""Gli schemi Pydantic della cineteca: quello che entra e quello che esce dall'API."""
+"""Schemi Pydantic dei film."""
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
@@ -8,15 +8,6 @@ def tidy_title(value: str) -> str:
     if not cleaned:
         raise ValueError("title cannot be blank")
     return cleaned
-
-
-class RoomRead(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    room_id: int
-    code: str
-    name: str
-    seats: int
 
 
 class MovieBase(BaseModel):
@@ -71,19 +62,3 @@ class MovieUpdate(BaseModel):
             if name != "plot" and getattr(self, name) is None:
                 raise ValueError(f"{name} cannot be null")
         return self
-
-
-class ReviewCreate(BaseModel):
-    """Il corpo di una recensione: l'autore non c'è, lo dice l'header X-Spectator."""
-
-    rating: int = Field(ge=1, le=5)
-    text: str = Field(min_length=10, max_length=500)
-    has_spoilers: bool = False
-
-
-class ReviewRead(ReviewCreate):
-    model_config = ConfigDict(from_attributes=True)
-
-    review_id: int
-    movie_id: int
-    author: str
