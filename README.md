@@ -5,7 +5,7 @@ Confronto con la lezione precedente: `git diff api07a api07b`.
 
 ## Progetto Cineteca (in radice)
 
-- `app/`: il progetto vero della cineteca (`main.py`, `database.py`, `models.py`, `schemas.py`, `dependencies.py`, `errors.py`, `routers/`, `services/`, `data/`).
+- `app/`: il progetto vero della cineteca (`main.py`, `database.py`, `models/`, `schemas/`, `dependencies.py`, `errors.py`, `routers/`, `services/`, `data/`).
 - `sql/cineteca.sql`, `.env.example`, `pyproject.toml`, `uv.lock`.
 
 Avvio rapido:
