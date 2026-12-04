@@ -1,4 +1,4 @@
-"""I test dei pezzi senza HTTP: la funzione tidy_title e gli schemi Pydantic di app/schemas.py."""
+"""I test dei pezzi senza HTTP: la funzione tidy_title e gli schemi Pydantic di app/schemas/."""
 import pytest
 from pydantic import ValidationError
 
