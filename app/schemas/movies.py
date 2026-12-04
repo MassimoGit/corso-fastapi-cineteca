@@ -1,5 +1,8 @@
-"""Gli schemi Pydantic della cineteca: quello che entra e quello che esce dall'API."""
+"""Schemi Pydantic dei film."""
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+from app.schemas.actors import CastRole
+from app.schemas.directors import DirectorRead
 
 
 def tidy_title(value: str) -> str:
@@ -8,16 +11,6 @@ def tidy_title(value: str) -> str:
     if not cleaned:
         raise ValueError("title cannot be blank")
     return cleaned
-
-
-class RoomRead(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    room_id: int
-    code: str
-    name: str
-    seats: int
-    is_accessible: bool
 
 
 class MovieBase(BaseModel):
@@ -74,67 +67,7 @@ class MovieUpdate(BaseModel):
         return self
 
 
-class ReviewCreate(BaseModel):
-    """Il corpo di una recensione: l'autore non c'è, lo dice l'header X-Spectator."""
-
-    rating: int = Field(ge=1, le=5)
-    text: str = Field(min_length=10, max_length=500)
-    has_spoilers: bool = False
-
-
-class ReviewRead(ReviewCreate):
-    model_config = ConfigDict(from_attributes=True)
-
-    review_id: int
-    movie_id: int
-    author: str
-
-
-class DirectorRead(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    director_id: int
-    name: str
-
-
-class DirectorCreate(BaseModel):
-    name: str = Field(min_length=1, max_length=100)
-
-
-class ActorRead(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    actor_id: int
-    name: str
-
-
-# Schemi per le righe delle query: i nomi dei campi sono le etichette (label) scelte nella query,
-# e non devono essere per forza colonne di un model.
-class CatalogueRow(BaseModel):
-    movie_id: int
-    title: str
-    release_year: int
-    director_name: str
-
-
-class CastMember(BaseModel):
-    actor: str
-    character: str
-
-
-class DirectorStats(BaseModel):
-    director: str
-    movies: int
-
-
 # Schemi annidati costruiti dalle relationship: il film con il suo regista e il suo cast.
-class CastRole(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    character_name: str
-    actor: ActorRead
-
-
 class MovieDetail(MovieRead):
     director: DirectorRead
     cast: list[CastRole]
