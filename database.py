@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     db_port: int = 5432
     db_name: str
     db_sslmode: str = "require"
-    echo_sql: bool = False
+    db_echo: bool = False
     app_name: str = "Cineteca API"
     app_version: str = "0.5.0"
 
@@ -36,4 +36,4 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
-engine = create_engine(settings.database_url, echo=settings.echo_sql)
+engine = create_engine(settings.database_url, echo=settings.db_echo)

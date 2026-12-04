@@ -1,8 +1,9 @@
 """Tre corpi per PATCH: vuoto, un campo, un campo null. E cosa vede exclude_unset."""
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 
 class MovieUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid",str_strip_whitespace=True)
     title: str | None = None
     runtime_min: int | None = None
     plot: str | None = None
