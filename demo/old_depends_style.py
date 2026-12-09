@@ -6,11 +6,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from fastapi import Depends, FastAPI
 
-from app.dependencies import pagination
+from app.database import Settings, get_settings
 
 app = FastAPI()
 
 
-@app.get("/movies")
-def list_movies(page: dict = Depends(pagination)) -> dict:
-    return page
+@app.get("/")
+def get_info(settings: Settings = Depends(get_settings)) -> dict:
+    return {"name": settings.app_name, "version": settings.app_version}

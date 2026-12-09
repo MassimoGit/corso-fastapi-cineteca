@@ -6,9 +6,9 @@ from app.schemas import MovieCreate
 
 
 def list_movies(
-    director_id: int | None, max_runtime: int | None, search: str | None, skip: int, limit: int
+    director_id: int | None, max_runtime: int | None, search: str | None
 ) -> list[Movie]:
-    return movies_data.list_movies(director_id, max_runtime, search, skip, limit)
+    return movies_data.list_movies(director_id, max_runtime, search)
 
 
 def get_movie(movie_id: int) -> Movie:

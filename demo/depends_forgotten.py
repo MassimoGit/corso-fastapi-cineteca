@@ -1,4 +1,4 @@
-"""Errore comune: nell'alias manca Depends(...), quindi pagination non è una dependency."""
+"""Errore comune: nell'alias manca Depends(...), quindi get_settings non è una dependency."""
 import sys
 from pathlib import Path
 
@@ -8,13 +8,13 @@ from typing import Annotated
 
 from fastapi import FastAPI
 
-from app.dependencies import pagination
+from app.database import Settings, get_settings
 
 app = FastAPI()
 
-WrongPageDep = Annotated[dict, pagination]
+WrongSettingsDep = Annotated[Settings, get_settings]
 
 
-@app.get("/movies")
-def list_movies(page: WrongPageDep) -> dict:
-    return page
+@app.get("/")
+def get_info(settings: WrongSettingsDep) -> dict:
+    return {"name": settings.app_name, "version": settings.app_version}

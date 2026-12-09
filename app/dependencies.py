@@ -1,24 +1,13 @@
 """Le dependency dell'app: funzioni che FastAPI esegue prima dell'endpoint che le dichiara."""
 from typing import Annotated
 
-from fastapi import Depends, Header, HTTPException, Query, Request, status
+from fastapi import Depends, Header, HTTPException, Request, status
 
 from app.database import Settings, get_settings
 from app.models import Movie
 from app.services import movies as movies_service
 
 SettingsDep = Annotated[Settings, Depends(get_settings)]
-
-
-def pagination(
-    skip: Annotated[int, Query(ge=0)] = 0,
-    limit: Annotated[int, Query(ge=1, le=50)] = 20,
-) -> dict:
-    """skip e limit delle liste."""
-    return {"skip": skip, "limit": limit}
-
-
-PageDep = Annotated[dict, Depends(pagination)]
 
 
 def get_movie_or_404(movie_id: int) -> Movie:

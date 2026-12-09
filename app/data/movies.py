@@ -9,7 +9,7 @@ from app.models import Movie
 
 
 def list_movies(
-    director_id: int | None, max_runtime: int | None, search: str | None, skip: int, limit: int
+    director_id: int | None, max_runtime: int | None, search: str | None
 ) -> list[Movie]:
     query = select(Movie).order_by(Movie.movie_id)
     if director_id is not None:
@@ -18,7 +18,6 @@ def list_movies(
         query = query.where(Movie.runtime_min <= max_runtime)
     if search is not None:
         query = query.where(Movie.title.ilike(f"%{search}%"))
-    query = query.offset(skip).limit(limit)
     with Session(engine) as session:
         return session.scalars(query).all()
 
