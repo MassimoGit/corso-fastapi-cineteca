@@ -1,7 +1,7 @@
 """Le routes dei film."""
 from fastapi import APIRouter, Depends, status
 
-from app.dependencies import MovieDep, PageDep, SessionDep, require_api_key
+from app.dependencies import MovieDep, SessionDep, require_api_key
 from app.schemas import CastMember, MovieCreate, MovieDetail, MovieRead, MovieUpdate
 from app.services import movies as movies_service
 
@@ -20,12 +20,11 @@ admin_router = APIRouter(
 @router.get("")
 def list_movies(
     session: SessionDep,
-    page: PageDep,
     director_id: int | None = None,
     max_runtime: int | None = None,
     search: str | None = None,
 ) -> list[MovieRead]:
-    return movies_service.list_movies(session, director_id, max_runtime, search, page["skip"], page["limit"])
+    return movies_service.list_movies(session, director_id, max_runtime, search)
 
 
 @router.get("/{movie_id}", responses={404: {"description": "The movie does not exist"}})

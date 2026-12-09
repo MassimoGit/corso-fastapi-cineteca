@@ -3,7 +3,7 @@ import secrets
 from collections.abc import Iterator
 from typing import Annotated
 
-from fastapi import Depends, HTTPException, Query, Request, status
+from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import APIKeyHeader, HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
@@ -24,16 +24,6 @@ def get_session() -> Iterator[Session]:
 
 SessionDep = Annotated[Session, Depends(get_session)]
 
-
-def pagination(
-    skip: Annotated[int, Query(ge=0)] = 0,
-    limit: Annotated[int, Query(ge=1, le=50)] = 20,
-) -> dict:
-    """skip e limit delle liste."""
-    return {"skip": skip, "limit": limit}
-
-
-PageDep = Annotated[dict, Depends(pagination)]
 
 
 def get_movie_or_404(movie_id: int, session: SessionDep) -> Movie:
