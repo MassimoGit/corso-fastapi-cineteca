@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     db_port: int = 5432
     db_name: str
     db_sslmode: str = "require"
-    echo_sql: bool = False
+    db_echo: bool = False
     # Il pool di connessioni: quante tenerne aperte, quante in più concedere, quanto aspettare, se verificarle
     pool_size: int = 5
     max_overflow: int = 10
@@ -52,7 +52,7 @@ settings = Settings()
 
 engine = create_engine(
     settings.database_url,
-    echo=settings.echo_sql,
+    echo=settings.db_echo,
     pool_size=settings.pool_size,
     max_overflow=settings.max_overflow,
     pool_timeout=settings.pool_timeout,
