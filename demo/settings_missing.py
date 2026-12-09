@@ -8,7 +8,7 @@ class Settings(BaseSettings):
     db_password: SecretStr
     db_host: str
     db_name: str
-    echo_sql: bool = False
+    db_echo: bool = False
 
 
 try:

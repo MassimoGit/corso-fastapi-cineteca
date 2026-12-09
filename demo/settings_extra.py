@@ -9,7 +9,7 @@ with tempfile.TemporaryDirectory() as folder:
     # Un .env di prova, in una cartella temporanea che sparisce alla fine.
     env_file = Path(folder) / ".env"
     env_file.write_text(
-        "DB_USER=utente\nDB_PASSWORD=password\nDB_HOST=localhost\nDB_NAME=db\nECHO_SQL=true\n",
+        "DB_USER=utente\nDB_PASSWORD=password\nDB_HOST=localhost\nDB_NAME=db\nDB_ECHO=true\n",
         encoding="utf-8",
     )
 
