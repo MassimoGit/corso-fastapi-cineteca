@@ -21,7 +21,7 @@ session = Session(engine)  # SBAGLIATO: creata una volta sola, condivisa da tutt
 
 @app.get("/movies")
 def list_movies() -> list[MovieRead]:
-    return movies_service.list_movies(session, None, None, None, 0, 20)
+    return movies_service.list_movies(session, None, None, None)
 
 
 @app.post("/movies", status_code=201)
