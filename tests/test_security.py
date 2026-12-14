@@ -66,12 +66,16 @@ def test_every_protected_route_refuses_anonymous_caller(client, movie_data):
         client.patch("/movies/1", json={"runtime_min": 170}),
         client.delete("/movies/1"),
         client.post("/directors", json={"name": "Denis Villeneuve"}),
+        client.post("/movies/with-director", json={**movie_data, "director_name": "Hayao Miyazaki"}),
+        client.post("/movies/1/cast", json={"actor_id": 2, "character_name": "Un cowboy"}),
+        client.patch("/movies/1/director", json={"director_id": 2}),
+        client.post("/directors/2/movies", json={**movie_data, "title": "Un altro film"}),
         client.post("/spectators", json={"name": "luca_77"}),
         client.get("/users/me"),
         client.get("/users"),
         client.get("/stats/movies-per-director"),
     ]
-    assert [response.status_code for response in requests] == [401, 401, 401, 401, 401, 401, 401, 401]
+    assert [response.status_code for response in requests] == [401] * 12
 
 
 def test_the_token_is_checked_before_the_body(client):

@@ -3,15 +3,16 @@ import secrets
 from collections.abc import Iterator
 from typing import Annotated
 
-from fastapi import Depends, HTTPException, Query, Request, status
+from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import APIKeyHeader, HTTPAuthorizationCredentials, HTTPBearer, OAuth2PasswordBearer
 from jwt.exceptions import InvalidTokenError
 from sqlalchemy.orm import Session
 
 from app.database import Settings, engine, get_settings
-from app.models import Movie, User
+from app.models import Director, Movie, User
 from app.security import decode_access_token
 from app.services import auth as auth_service
+from app.services import directors as directors_service
 from app.services import movies as movies_service
 from app.services import spectators as spectators_service
 
@@ -28,23 +29,20 @@ def get_session() -> Iterator[Session]:
 SessionDep = Annotated[Session, Depends(get_session)]
 
 
-def pagination(
-    skip: Annotated[int, Query(ge=0)] = 0,
-    limit: Annotated[int, Query(ge=1, le=50)] = 20,
-) -> dict:
-    """skip e limit delle liste."""
-    return {"skip": skip, "limit": limit}
-
-
-PageDep = Annotated[dict, Depends(pagination)]
-
-
 def get_movie_or_404(movie_id: int, session: SessionDep) -> Movie:
     """Il film del path, oppure la risposta 404: il servizio solleva MovieNotFoundError e il gestore la traduce."""
     return movies_service.get_movie(session, movie_id)
 
 
 MovieDep = Annotated[Movie, Depends(get_movie_or_404)]
+
+
+def get_director_or_404(director_id: int, session: SessionDep) -> Director:
+    """Il regista del path, oppure 404 tramite DirectorNotFoundError."""
+    return directors_service.get_director(session, director_id)
+
+
+DirectorDep = Annotated[Director, Depends(get_director_or_404)]
 
 
 # Un 401 deve dire come ci si autentica: WWW-Authenticate, con lo stesso nome che manda FastAPI per quello schema

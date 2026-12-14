@@ -11,6 +11,13 @@ class MovieNotFoundError(Exception):
         super().__init__(f"movie {movie_id} not found")
 
 
+class DirectorNotFoundError(Exception):
+    """Il regista cercato non esiste."""
+
+    def __init__(self, director_id: int):
+        super().__init__(f"director {director_id} not found")
+
+
 class RoomNotFoundError(Exception):
     """La sala cercata non esiste."""
 
@@ -49,6 +56,7 @@ class UserConflictError(Exception):
 # Quale status HTTP corrisponde a quale eccezione del dominio. È l'unico punto che conosce entrambi i mondi.
 STATUS_BY_ERROR = {
     MovieNotFoundError: status.HTTP_404_NOT_FOUND,
+    DirectorNotFoundError: status.HTTP_404_NOT_FOUND,
     RoomNotFoundError: status.HTTP_404_NOT_FOUND,
     MovieConflictError: status.HTTP_409_CONFLICT,
     DirectorConflictError: status.HTTP_409_CONFLICT,

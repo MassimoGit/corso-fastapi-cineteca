@@ -8,7 +8,7 @@ from app.models import Actor, Director, Movie, MovieActor
 
 
 def list_movies(
-    session: Session, director_id: int | None, max_runtime: int | None, search: str | None, skip: int, limit: int
+    session: Session, director_id: int | None, max_runtime: int | None, search: str | None
 ) -> list[Movie]:
     query = select(Movie).order_by(Movie.movie_id)
     if director_id is not None:
@@ -17,7 +17,6 @@ def list_movies(
         query = query.where(Movie.runtime_min <= max_runtime)
     if search is not None:
         query = query.where(Movie.title.ilike(f"%{search}%"))
-    query = query.offset(skip).limit(limit)
     return session.scalars(query).all()
 
 
@@ -33,24 +32,17 @@ def create_movie(session: Session, values: dict) -> Movie:
     return movie
 
 
-def update_movie(session: Session, movie_id: int, changes: dict) -> Movie | None:
-    """Applica i campi cambiati. Restituisce None se il film non esiste."""
-    movie = session.get(Movie, movie_id)
-    if movie is None:
-        return None
+def update_movie(session: Session, movie: Movie, changes: dict) -> Movie:
+    """Applica i campi cambiati sul film già caricato."""
     for name, value in changes.items():
         setattr(movie, name, value)
     _flush(session)
     return movie
 
 
-def delete_movie(session: Session, movie_id: int) -> bool:
-    """False se il film non esiste."""
-    movie = session.get(Movie, movie_id)
-    if movie is None:
-        return False
+def delete_movie(session: Session, movie: Movie) -> None:
+    """Segna il film per la cancellazione nella Session corrente."""
     session.delete(movie)
-    return True
 
 
 def _flush(session: Session) -> None:
@@ -90,3 +82,48 @@ def get_movie_detail(session: Session, movie_id: int) -> Movie | None:
         .options(joinedload(Movie.director), selectinload(Movie.cast).selectinload(MovieActor.actor))
     )
     return session.scalars(query).one_or_none()
+
+
+def list_movies_with_director(session: Session) -> list[Movie]:
+    """I film con il regista già caricato nella stessa query via joinedload."""
+    query = select(Movie).options(joinedload(Movie.director)).order_by(Movie.movie_id)
+    return session.scalars(query).all()
+
+
+def list_cast_roles(session: Session, movie_id: int) -> list[tuple[str, str]]:
+    """Naviga Movie.cast -> MovieActor -> Actor per leggere attori e personaggi."""
+    movie = session.get(Movie, movie_id)
+    if movie is None:
+        return []
+    return [(role.actor.name, role.character_name) for role in movie.cast]
+
+
+def add_movie_to_director(session: Session, director: Director, values: dict) -> Movie:
+    """Crea un nuovo film collegandolo a un regista già esistente tramite Director.movies."""
+    movie = Movie(**values)
+    director.movies.append(movie)
+    _flush(session)
+    return movie
+
+
+def create_movie_with_director(session: Session, director_name: str, values: dict) -> Movie:
+    """Crea un film collegandolo a un nuovo regista tramite relationship."""
+    movie = Movie(**values, director=Director(name=director_name))
+    session.add(movie)
+    _flush(session)
+    return movie
+
+
+def assign_director(session: Session, movie: Movie, new_director: Director) -> Movie:
+    """Riassegna il regista di un film modificando l'attributo relationship."""
+    movie.director = new_director
+    _flush(session)
+    return movie
+
+
+def add_cast_member(session: Session, movie: Movie, actor_id: int, character_name: str) -> MovieActor:
+    """Aggiunge un ruolo al cast del film tramite la lista Movie.cast."""
+    role = MovieActor(actor_id=actor_id, character_name=character_name)
+    movie.cast.append(role)
+    _flush(session)
+    return role

@@ -1,7 +1,7 @@
 """Il livello dati dei registi."""
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from app.errors import DirectorConflictError
 from app.models import Director, Movie
@@ -9,6 +9,16 @@ from app.models import Director, Movie
 
 def list_directors(session: Session) -> list[Director]:
     return session.scalars(select(Director).order_by(Director.director_id)).all()
+
+
+def get_director(session: Session, director_id: int) -> Director | None:
+    return session.get(Director, director_id)
+
+
+def list_directors_with_movies(session: Session) -> list[Director]:
+    """Carica i registi con tutti i film in due query tramite selectinload."""
+    query = select(Director).options(selectinload(Director.movies)).order_by(Director.director_id)
+    return session.scalars(query).all()
 
 
 def create_director(session: Session, name: str) -> Director:
