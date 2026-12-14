@@ -49,8 +49,8 @@ def create_movie(movie: MovieCreate, session: SessionDep) -> MovieRead:
         409: {"description": "Movie already in the catalogue or director_id not found"},
     },
 )
-def update_movie(movie_id: int, changes: MovieUpdate, session: SessionDep) -> MovieRead:
-    return movies_service.update_movie(session, movie_id, changes.model_dump(exclude_unset=True))
+def update_movie(movie: MovieDep, changes: MovieUpdate, session: SessionDep) -> MovieRead:
+    return movies_service.update_movie(session, movie, changes.model_dump(exclude_unset=True))
 
 
 @router.delete(
@@ -58,5 +58,5 @@ def update_movie(movie_id: int, changes: MovieUpdate, session: SessionDep) -> Mo
     status_code=status.HTTP_204_NO_CONTENT,
     responses={404: {"description": "The movie does not exist"}},
 )
-def delete_movie(movie_id: int, session: SessionDep) -> None:
-    movies_service.delete_movie(session, movie_id)
+def delete_movie(movie: MovieDep, session: SessionDep) -> None:
+    movies_service.delete_movie(session, movie)

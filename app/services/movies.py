@@ -28,17 +28,14 @@ def create_movie(session: Session, movie: MovieCreate) -> Movie:
     return created
 
 
-def update_movie(session: Session, movie_id: int, changes: dict) -> Movie:
-    movie = movies_data.update_movie(session, movie_id, changes)
-    if movie is None:
-        raise MovieNotFoundError(movie_id)
+def update_movie(session: Session, movie: Movie, changes: dict) -> Movie:
+    updated = movies_data.update_movie(session, movie, changes)
     session.commit()
-    return movie
+    return updated
 
 
-def delete_movie(session: Session, movie_id: int) -> None:
-    if not movies_data.delete_movie(session, movie_id):
-        raise MovieNotFoundError(movie_id)
+def delete_movie(session: Session, movie: Movie) -> None:
+    movies_data.delete_movie(session, movie)
     session.commit()
 
 

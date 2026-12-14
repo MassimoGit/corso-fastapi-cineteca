@@ -22,7 +22,6 @@ def get_session() -> Iterator[Session]:
 SessionDep = Annotated[Session, Depends(get_session)]
 
 
-
 def get_movie_or_404(movie_id: int, session: SessionDep) -> Movie:
     """Il film del path, oppure la risposta 404: il servizio solleva MovieNotFoundError e il gestore la traduce."""
     return movies_service.get_movie(session, movie_id)

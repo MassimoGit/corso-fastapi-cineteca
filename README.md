@@ -21,4 +21,4 @@ Copia `.env.example` in `.env` e imposta i sei campi del tuo database PostgreSQL
 
 ## Script di esempio (`demo/`)
 
-Contiene gli esempi su `join`, query N+1, eager loading e relazioni (`relationship_basics.py`, `n_plus_one.py`, `eager_loading.py`, ecc.). Eseguili dalla radice con `uv run python demo/<script>.py`.
+Contiene gli esempi della Parte 1 su `join`, `group_by` e tabelle ponte (`join_rows.py`, `cast_query.py`, `group_count.py`, `two_names.py`, `join_without_fk.py`). Eseguili dalla radice con `uv run python demo/<script>.py`. Le funzioni sulle `relationship` della Parte 2 stanno invece direttamente nel livello dati (`app/data/movies.py` e `app/data/directors.py`).
