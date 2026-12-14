@@ -6,7 +6,8 @@ from fastapi import Depends, Header, HTTPException, Request, status
 from sqlalchemy.orm import Session
 
 from app.database import Settings, engine, get_settings
-from app.models import Movie
+from app.models import Director, Movie
+from app.services import directors as directors_service
 from app.services import movies as movies_service
 
 SettingsDep = Annotated[Settings, Depends(get_settings)]
@@ -22,13 +23,20 @@ def get_session() -> Iterator[Session]:
 SessionDep = Annotated[Session, Depends(get_session)]
 
 
-
 def get_movie_or_404(movie_id: int, session: SessionDep) -> Movie:
     """Il film del path, oppure la risposta 404: il servizio solleva MovieNotFoundError e il gestore la traduce."""
     return movies_service.get_movie(session, movie_id)
 
 
 MovieDep = Annotated[Movie, Depends(get_movie_or_404)]
+
+
+def get_director_or_404(director_id: int, session: SessionDep) -> Director:
+    """Il regista del path, oppure 404 tramite DirectorNotFoundError."""
+    return directors_service.get_director(session, director_id)
+
+
+DirectorDep = Annotated[Director, Depends(get_director_or_404)]
 
 
 def get_spectator(settings: SettingsDep, x_spectator: Annotated[str, Header()]) -> str:
