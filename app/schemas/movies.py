@@ -71,3 +71,36 @@ class MovieUpdate(BaseModel):
 class MovieDetail(MovieRead):
     director: DirectorRead
     cast: list[CastRole]
+
+
+class MovieWithDirector(MovieRead):
+    director: DirectorRead
+
+
+class DirectorWithMovies(DirectorRead):
+    movies: list[MovieRead]
+
+
+class MovieForDirectorCreate(BaseModel):
+    """Dati di un nuovo film quando il regista arriva dal path o viene creato insieme."""
+
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    title: str = Field(min_length=1, max_length=200)
+    release_year: int = Field(ge=1888, le=2100)
+    runtime_min: int = Field(ge=1, le=600)
+    purchase_price_eur: int = Field(ge=0)
+    plot: str | None = Field(default=None, max_length=2000)
+
+    @field_validator("title")
+    @classmethod
+    def clean_title(cls, value: str) -> str:
+        return tidy_title(value)
+
+
+class MovieWithNewDirectorCreate(MovieForDirectorCreate):
+    director_name: str = Field(min_length=1, max_length=100)
+
+
+class DirectorAssignment(BaseModel):
+    director_id: int = Field(ge=1)
