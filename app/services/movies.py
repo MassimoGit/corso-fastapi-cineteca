@@ -3,8 +3,8 @@ from sqlalchemy.orm import Session
 
 from app.data import movies as movies_data
 from app.errors import MovieNotFoundError
-from app.models import Movie
-from app.schemas import MovieCreate
+from app.models import Director, Movie, MovieActor
+from app.schemas import CastRoleCreate, MovieCreate, MovieForDirectorCreate, MovieWithNewDirectorCreate
 
 
 def list_movies(
@@ -53,3 +53,37 @@ def get_movie_detail(session: Session, movie_id: int) -> Movie:
     if movie is None:
         raise MovieNotFoundError(movie_id)
     return movie
+
+
+def list_movies_with_director(session: Session) -> list[Movie]:
+    return movies_data.list_movies_with_director(session)
+
+
+def list_cast_roles(session: Session, movie_id: int) -> list[tuple[str, str]]:
+    get_movie(session, movie_id)
+    return movies_data.list_cast_roles(session, movie_id)
+
+
+def add_movie_to_director(session: Session, director: Director, movie: MovieForDirectorCreate) -> Movie:
+    created = movies_data.add_movie_to_director(session, director, movie.model_dump())
+    session.commit()
+    return created
+
+
+def create_movie_with_director(session: Session, payload: MovieWithNewDirectorCreate) -> Movie:
+    values = payload.model_dump(exclude={"director_name"})
+    created = movies_data.create_movie_with_director(session, payload.director_name, values)
+    session.commit()
+    return created
+
+
+def assign_director(session: Session, movie: Movie, new_director: Director) -> Movie:
+    updated = movies_data.assign_director(session, movie, new_director)
+    session.commit()
+    return updated
+
+
+def add_cast_member(session: Session, movie: Movie, role: CastRoleCreate) -> MovieActor:
+    created = movies_data.add_cast_member(session, movie, role.actor_id, role.character_name)
+    session.commit()
+    return created
