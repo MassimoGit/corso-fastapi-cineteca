@@ -1,5 +1,5 @@
 """Schemi Pydantic degli attori e del cast di un film."""
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class ActorRead(BaseModel):
@@ -15,3 +15,12 @@ class CastRole(BaseModel):
 
     character_name: str
     actor: ActorRead
+
+
+class CastRoleCreate(BaseModel):
+    """Dati per aggiungere un attore con il suo personaggio al cast di un film."""
+
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    actor_id: int = Field(ge=1)
+    character_name: str = Field(min_length=1, max_length=100)
