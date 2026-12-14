@@ -3,7 +3,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, joinedload, selectinload
 
-from app.errors import MovieConflictError
+from app.errors import CastConflictError, MovieConflictError
 from app.models import Actor, Director, Movie, MovieActor
 
 
@@ -45,12 +45,12 @@ def delete_movie(session: Session, movie: Movie) -> None:
     session.delete(movie)
 
 
-def _flush(session: Session) -> None:
-    """Manda le modifiche al database: un vincolo violato diventa un'eccezione del dominio."""
+def _flush(session: Session, conflict: Exception | None = None) -> None:
+    """Manda le modifiche al database: un vincolo violato diventa conflict, o MovieConflictError se manca."""
     try:
         session.flush()
     except IntegrityError:
-        raise MovieConflictError()
+        raise conflict or MovieConflictError()
 
 
 def list_catalogue(session: Session) -> list[tuple]:
@@ -102,7 +102,7 @@ def add_movie_to_director(session: Session, director: Director, values: dict) ->
     """Crea un nuovo film collegandolo a un regista già esistente tramite Director.movies."""
     movie = Movie(**values)
     director.movies.append(movie)
-    _flush(session)
+    _flush(session, MovieConflictError("movie already in the catalogue"))
     return movie
 
 
@@ -110,7 +110,7 @@ def create_movie_with_director(session: Session, director_name: str, values: dic
     """Crea un film collegandolo a un nuovo regista tramite relationship."""
     movie = Movie(**values, director=Director(name=director_name))
     session.add(movie)
-    _flush(session)
+    _flush(session, MovieConflictError("movie or director already in the catalogue"))
     return movie
 
 
@@ -125,5 +125,5 @@ def add_cast_member(session: Session, movie: Movie, actor_id: int, character_nam
     """Aggiunge un ruolo al cast del film tramite la lista Movie.cast."""
     role = MovieActor(actor_id=actor_id, character_name=character_name)
     movie.cast.append(role)
-    _flush(session)
+    _flush(session, CastConflictError(actor_id))
     return role

@@ -144,7 +144,9 @@ def test_create_movie_with_director_creates_both(admin_client, movie_data):
 def test_create_movie_with_an_existing_director_name_returns_409(admin_client, movie_data):
     body = {key: value for key, value in movie_data.items() if key != "director_id"}
     body["director_name"] = "Christopher Nolan"
-    assert admin_client.post("/movies/with-director", json=body).status_code == 409
+    response = admin_client.post("/movies/with-director", json=body)
+    assert response.status_code == 409
+    assert response.json() == {"detail": "movie or director already in the catalogue"}
 
 
 def test_add_cast_member_returns_201(admin_client):
@@ -162,6 +164,13 @@ def test_add_cast_member_returns_404_for_an_unknown_movie(admin_client):
 def test_add_cast_member_returns_409_for_an_unknown_actor(admin_client):
     response = admin_client.post("/movies/1/cast", json={"actor_id": 999, "character_name": "Un cowboy"})
     assert response.status_code == 409
+    assert response.json() == {"detail": "actor 999 does not exist or is already in the cast"}
+
+
+def test_add_cast_member_returns_409_for_an_actor_already_in_the_cast(admin_client):
+    response = admin_client.post("/movies/1/cast", json={"actor_id": 1, "character_name": "Un cowboy"})
+    assert response.status_code == 409
+    assert response.json() == {"detail": "actor 1 does not exist or is already in the cast"}
 
 
 def test_assign_director_changes_the_director(admin_client):
