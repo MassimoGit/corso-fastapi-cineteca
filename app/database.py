@@ -19,11 +19,6 @@ class Settings(BaseSettings):
     db_name: str
     db_sslmode: str = "require"
     db_echo: bool = False
-    # Il pool di connessioni: quante tenerne aperte, quante in più concedere, quanto aspettare, se verificarle
-    pool_size: int = 5
-    max_overflow: int = 10
-    pool_timeout: float = 30
-    pool_pre_ping: bool = True
     app_name: str = "Cineteca API"
     app_version: str = "0.11.0"
     # La chiave di amministrazione: nel .env, mai nel codice. SecretStr non la fa comparire nei print e nei log.
@@ -45,14 +40,7 @@ class Settings(BaseSettings):
 
 settings = Settings()
 
-engine = create_engine(
-    settings.database_url,
-    echo=settings.db_echo,
-    pool_size=settings.pool_size,
-    max_overflow=settings.max_overflow,
-    pool_timeout=settings.pool_timeout,
-    pool_pre_ping=settings.pool_pre_ping,
-)
+engine = create_engine(settings.database_url, echo=settings.db_echo)
 
 
 def get_settings() -> Settings:
