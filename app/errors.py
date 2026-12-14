@@ -28,8 +28,15 @@ class RoomNotFoundError(Exception):
 class MovieConflictError(Exception):
     """Il database ha rifiutato il film: titolo e anno già presenti, oppure regista che non esiste."""
 
-    def __init__(self):
-        super().__init__("movie already in the catalogue or director_id not found")
+    def __init__(self, message: str = "movie already in the catalogue or director_id not found"):
+        super().__init__(message)
+
+
+class CastConflictError(Exception):
+    """Il database ha rifiutato il ruolo: attore che non esiste, oppure già nel cast del film."""
+
+    def __init__(self, actor_id: int):
+        super().__init__(f"actor {actor_id} does not exist or is already in the cast")
 
 
 class DirectorConflictError(Exception):
@@ -45,6 +52,7 @@ STATUS_BY_ERROR = {
     DirectorNotFoundError: status.HTTP_404_NOT_FOUND,
     RoomNotFoundError: status.HTTP_404_NOT_FOUND,
     MovieConflictError: status.HTTP_409_CONFLICT,
+    CastConflictError: status.HTTP_409_CONFLICT,
     DirectorConflictError: status.HTTP_409_CONFLICT,
 }
 

@@ -61,4 +61,6 @@ def test_add_movie_to_director_returns_404_for_an_unknown_director(client):
 
 def test_add_movie_to_director_twice_returns_409(client):
     assert client.post("/directors/2/movies", json=NEW_MOVIE).status_code == 201
-    assert client.post("/directors/2/movies", json=NEW_MOVIE).status_code == 409
+    response = client.post("/directors/2/movies", json=NEW_MOVIE)
+    assert response.status_code == 409
+    assert response.json() == {"detail": "movie already in the catalogue"}
